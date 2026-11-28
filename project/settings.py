@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-!@)x$b+4oi$gg44y6#279v5*0frqg8yao@mx$xvi*%hpb%8b4x
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['smart-parking-halu.onrender.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
