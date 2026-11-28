@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark | Login</title>
+
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-left">
+
+<!-- 3D ANIMATED BACKGROUND -->
+<div class="login-visuals">
+
+    <div class="neon-streaks"></div>
+
+    <div class="planet planet-one">
+        <div class="planet-ring"></div>
+    </div>
+
+    <div class="planet planet-two"></div>
+
+    <div class="planet planet-three"></div>
+
+    <div class="floating-orb orb-one"></div>
+    <div class="floating-orb orb-two"></div>
+    <div class="floating-orb orb-three"></div>
+    <div class="floating-orb orb-four"></div>
+
+    <div class="particle particle-one"></div>
+    <div class="particle particle-two"></div>
+    <div class="particle particle-three"></div>
+    <div class="particle particle-four"></div>
+    <div class="particle particle-five"></div>
+    <div class="particle particle-six"></div>
+    <div class="particle particle-seven"></div>
+    <div class="particle particle-eight"></div>
+
+</div>
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>SmartPark</h2>
+                <span>INTELLIGENT MOBILITY</span>
+            </div>
+        </div>
+
+        <div class="welcome-content">
+            <span class="tag">SMART PARKING MANAGEMENT</span>
+
+            <h1>Parking management.<br>
+                <span>Made smarter.</span>
+            </h1>
+
+            <p>
+                Manage vehicle movement, monitor occupancy and
+                streamline parking operations through one intelligent platform.
+            </p>
+
+            <div class="features">
+                <div>✓ Real-time parking monitoring</div>
+                <div>✓ Automated slot allocation</div>
+                <div>✓ Vehicle entry & exit management</div>
+            </div>
+        </div>
+
+        <div class="left-footer">
+            SMART MOBILITY · SECURE OPERATIONS · EFFICIENCY
+        </div>
+
+    </div>
+
+
+    <div class="login-right">
+
+        <div class="login-box">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">P</div>
+                <h2>SmartPark</h2>
+            </div>
+
+            <span class="login-label">ADMINISTRATOR ACCESS</span>
+
+            <h1>Welcome back</h1>
+
+            <p class="subtitle">
+                Sign in to access your parking control dashboard.
+            </p>
+
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                        autofocus
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Sign In to Dashboard
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="security-note">
+                <span class="security-icon">⌑</span>
+                Secure administrator authentication
+            </div>
+
+        </div>
+
+        <div class="right-footer">
+            © 2026 SmartPark Intelligent Parking System
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartPark | Vehicle Records</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>SmartPark</h2>
+                <span>Parking Intelligence</span>
+            </div>
+        </div>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <a href="{% url 'dashboard' %}" class="nav-link">
+            <span>◈</span> Overview
+        </a>
+
+        <a href="{% url 'dashboard' %}#parking-map" class="nav-link">
+            <span>▦</span> Parking Map
+        </a>
+
+        <a href="{% url 'dashboard' %}#vehicle-entry" class="nav-link">
+            <span>↗</span> Vehicle Entry
+        </a>
+
+        <a href="{% url 'dashboard' %}#vehicle-exit" class="nav-link">
+            <span>↙</span> Vehicle Exit
+        </a>
+
+        <a href="{% url 'vehicle_search' %}" class="nav-link active">
+            <span>⌕</span> Vehicle Records
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="profile-avatar">{{ request.user.username|slice:":1"|upper }}</div>
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Parking Operator</small>
+                </div>
+            </div>
+
+            <a href="{% url 'logout' %}" class="logout-link">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">SMARTPARK / VEHICLE REGISTRY</div>
+                <h1>Vehicle Records</h1>
+                <p>Search and monitor vehicle parking activity.</p>
+            </div>
+
+            <a href="{% url 'dashboard' %}" class="back-dashboard">← Dashboard</a>
+        </header>
+
+
+        <section class="panel registry-panel">
+
+            <div class="panel-header">
+                <div>
+                    <span class="section-eyebrow">VEHICLE DATABASE</span>
+                    <h2>Parking History</h2>
+                </div>
+            </div>
+
+
+            <form method="GET" class="search-form">
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Search vehicle number..."
+                >
+
+                <button type="submit" class="primary-button">
+                    Search
+                </button>
+
+                <a href="{% url 'vehicle_search' %}" class="clear-search">
+                    Clear
+                </a>
+
+            </form>
+
+
+            <div class="table-wrap">
+
+                <table class="vehicle-table">
+
+                    <thead>
+                        <tr>
+                            <th>VEHICLE NUMBER</th>
+                            <th>TYPE</th>
+                            <th>SLOT</th>
+                            <th>ENTRY</th>
+                            <th>EXIT</th>
+                            <th>DURATION</th>
+                            <th>CHARGE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+                        <td>
+                            <div class="vehicle-cell">
+                                <div class="vehicle-mini-icon">
+                                    {% if record.vehicle_type == "Car" %}🚘{% else %}🏍{% endif %}
+                                </div>
+                                <strong>{{ record.vehicle_number }}</strong>
+                            </div>
+                        </td>
+
+                        <td>{{ record.vehicle_type }}</td>
+
+                        <td>
+                            <span class="slot-chip">{{ record.slot.slot_number }}</span>
+                        </td>
+
+                        <td>{{ record.entry_time|date:"d M Y, h:i A" }}</td>
+
+                        <td>
+                            {% if record.exit_time %}
+                                {{ record.exit_time|date:"d M Y, h:i A" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if record.exit_time %}
+                                {{ record.duration_hours }} hour(s)
+                            {% else %}
+                                Active
+                            {% endif %}
+                        </td>
+
+                        <td>₹{{ record.parking_fee }}</td>
+
+                        <td>
+                            {% if record.is_active %}
+                                <span class="status-pill occupied-pill">Parked</span>
+                            {% else %}
+                                <span class="status-pill completed-pill">Completed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="empty-table">
+                            No vehicle records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>SMARTPARK OPERATIONS</span>
+            <span>Vehicle Registry</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

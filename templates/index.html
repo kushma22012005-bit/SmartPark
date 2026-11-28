@@ -1,0 +1,572 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark | Intelligent Parking</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<div class="background-3d" aria-hidden="true">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+    <div class="grid-floor"></div>
+    <div class="light-streak streak-one"></div>
+    <div class="light-streak streak-two"></div>
+    <div class="particles"></div>
+</div>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>SmartPark</h2>
+                <span>INTELLIGENT MOBILITY</span>
+            </div>
+        </div>
+
+        <div class="side-heading">OPERATIONS</div>
+
+        <a href="#overview" class="nav-link active" data-section="overview">
+            <span class="nav-icon">◈</span> Overview
+        </a>
+
+        <a href="#parking-map" class="nav-link" data-section="parking-map">
+            <span class="nav-icon">▦</span> Parking Map
+        </a>
+
+        <a href="#entry" class="nav-link" data-section="entry">
+            <span class="nav-icon">↗</span> Vehicle Entry
+        </a>
+
+        <a href="#exit" class="nav-link" data-section="exit">
+            <span class="nav-icon">↙</span> Vehicle Exit
+        </a>
+
+        <a href="#records" class="nav-link" data-section="records">
+            <span class="nav-icon">⌕</span> Vehicle Records
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <div class="theme-selector">
+                <p>APPEARANCE</p>
+
+                <div class="theme-options">
+                    <button type="button" class="theme-btn" data-theme="default">Default</button>
+                    <button type="button" class="theme-btn" data-theme="dark">Dark</button>
+                    <button type="button" class="theme-btn" data-theme="light">Light</button>
+                </div>
+            </div>
+
+            <div class="sidebar-status">
+                <span class="live-dot"></span>
+                System Operational
+            </div>
+
+            <div class="profile">
+                <div class="avatar">K</div>
+                <div>
+                    <strong>{{ request.user.username|default:"Operator" }}</strong>
+                    <small>Parking Administrator</small>
+                </div>
+            </div>
+
+            <a href="{% url 'logout' %}" class="logout-link">↪ Logout</a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" class="content-section active">
+
+            <header class="topbar">
+                <div>
+                    <div class="breadcrumb">SMARTPARK / OVERVIEW</div>
+                    <h1>Parking Operations</h1>
+                    <p>Real-time facility monitoring and management</p>
+                </div>
+
+                <div class="header-right">
+                    <div class="live-indicator">
+                        <span class="live-dot"></span>
+                        LIVE
+                    </div>
+
+                    <div class="date-box">
+                        <div id="currentDate">Today</div>
+                        <small id="currentTime">--:--:--</small>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="hero-content">
+                    <div class="hero-label">
+                        <span class="live-dot"></span>
+                        FACILITY OVERVIEW
+                    </div>
+
+                    <h2>Smart parking.<br><span>Simplified operations.</span></h2>
+
+                    <p>
+                        Monitor occupancy, allocate parking spaces and manage
+                        vehicle movement from a single control centre.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#entry" class="btn-primary section-link">+ Register Vehicle</a>
+                        <a href="#parking-map" class="btn-outline section-link">Explore Parking</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="hero-glow"></div>
+
+                    <div class="floating-card">
+                        <div class="mini-car">🚘</div>
+                        <div>
+                            <span>Parking capacity</span>
+                            <strong id="heroAvailable">40</strong>
+                            <small>Spaces available</small>
+                        </div>
+                    </div>
+
+                    <div class="hero-stat">
+                        <span>LIVE OCCUPANCY</span>
+                        <strong id="heroOccupancy">0%</strong>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Parking Spaces</span>
+                        <span class="stat-icon blue">▦</span>
+                    </div>
+                    <h2 id="totalSlots">40</h2>
+                    <small>Facility capacity</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Occupied</span>
+                        <span class="stat-icon red">●</span>
+                    </div>
+                    <h2 id="occupiedSlots">0</h2>
+                    <small class="danger-text">Currently parked</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Available</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="availableSlots">40</h2>
+                    <small class="success-text">Ready for entry</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Vehicles Today</span>
+                        <span class="stat-icon purple">↗</span>
+                    </div>
+                    <h2 id="vehiclesToday">0</h2>
+                    <small>Today's total parking entries</small>
+                </div>
+
+            </section>
+
+
+            <!-- OCCUPANCY + FACILITY -->
+            <section class="content-grid">
+
+                <div class="panel occupancy-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">PARKING ANALYTICS</span>
+                            <h3>Space Utilization</h3>
+                        </div>
+                        <span class="badge">LIVE</span>
+                    </div>
+
+                    <div class="occupancy-content">
+
+                        <div class="ring-wrap">
+                            <div class="occupancy-ring" id="occupancyRing">
+                                <div class="ring-inner">
+                                    <strong id="occupancyValue">0%</strong>
+                                    <span>OCCUPIED</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="legend">
+
+                            <div class="legend-item">
+                                <span class="legend-dot occupied-dot"></span>
+                                <div>
+                                    <small>Occupied Spaces</small>
+                                    <strong id="legendOccupied">0</strong>
+                                </div>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot available-dot"></span>
+                                <div>
+                                    <small>Available Spaces</small>
+                                    <strong id="legendAvailable">40</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel facility-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">FACILITY INFORMATION</span>
+                            <h3>Parking Facility</h3>
+                        </div>
+                        <span class="facility-icon">⌂</span>
+                    </div>
+
+                    <div class="facility-details">
+
+                        <div class="detail-row">
+                            <span>Facility Name</span>
+                            <strong>SmartPark Mall</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Operating Hours</span>
+                            <strong>24 Hours</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Vehicle Categories</span>
+                            <strong>Car & Bike</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>System Status</span>
+                            <strong class="success-text">
+                                <span class="live-dot"></span> Operational
+                            </strong>
+                        </div>
+
+                        <div class="facility-footer">
+                            Smart mobility · Efficient parking · Secure operations
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- PARKING MAP SECTION -->
+        <section class="panel parking-panel content-section" id="parking-map">
+
+            <div class="panel-heading parking-heading">
+                <div>
+                    <span class="eyebrow">FLOOR MANAGEMENT</span>
+                    <h3>Parking Space Map</h3>
+                    <p>View parking availability and occupancy by slot.</p>
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="button" class="filter-btn active" data-filter="All">All</button>
+                    <button type="button" class="filter-btn" data-filter="Car">Cars</button>
+                    <button type="button" class="filter-btn" data-filter="Bike">Bikes</button>
+                </div>
+            </div>
+
+            <div class="map-legend">
+                <span><i class="available-key"></i> Available</span>
+                <span><i class="occupied-key"></i> Occupied</span>
+            </div>
+
+            <div class="slot-grid" id="slotGrid">
+
+                {% for slot in slots %}
+
+                <div class="parking-slot
+                {% if slot.status == 'Occupied' %}occupied{% else %}available{% endif %}"
+                    data-type="{{ slot.slot_type }}"
+                    data-status="{% if slot.status == 'Occupied' %}Occupied{% else %}Available{% endif %}">
+
+                    <div class="slot-top">
+                        <span class="slot-number">{{ slot.slot_number }}</span>
+                        <span class="slot-indicator"></span>
+                    </div>
+
+                    <div class="slot-vehicle">
+                        {% if slot.slot_type == "Car" %}
+                            <span class="vehicle-symbol">🚘</span>
+                        {% else %}
+                            <span class="vehicle-symbol">🏍️</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="slot-type">{{ slot.slot_type }}</div>
+
+                    <div class="slot-status">
+                        {% if slot.status == 'Occupied' %}
+                            Occupied
+                        {% else %}
+                            Available
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="empty-slots">
+                    Parking slots are not created yet.
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- VEHICLE ENTRY SECTION -->
+        <section class="panel form-panel content-section" id="entry">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">INBOUND OPERATIONS</span>
+                    <h3>Vehicle Entry</h3>
+                    <p>Register and allocate a parking space.</p>
+                </div>
+                <span class="form-icon entry-icon">↗</span>
+            </div>
+
+            <form id="entryForm" method="POST" action="{% url 'entry' %}">
+                {% csrf_token %}
+
+                <label>Vehicle Registration Number</label>
+                <input
+                    type="text"
+                    name="vehicle_number"
+                    id="entryVehicleNumber"
+                    placeholder="KA01AB1234"
+                    required
+                >
+
+                <label>Vehicle Category</label>
+                <select name="vehicle_type" id="entryVehicleType" required>
+                    <option value="">Select vehicle type</option>
+                    <option value="Car">Car</option>
+                    <option value="Bike">Bike</option>
+                </select>
+
+                <div class="form-note">
+                    <span>✓</span>
+                    System will automatically allocate the first available slot.
+                </div>
+
+                <button type="submit" class="btn-primary full-btn">
+                    Register Entry →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- VEHICLE EXIT SECTION -->
+        <section class="panel form-panel content-section" id="exit">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">OUTBOUND OPERATIONS</span>
+                    <h3>Vehicle Exit</h3>
+                    <p>Complete parking and calculate charges.</p>
+                </div>
+                <span class="form-icon exit-icon">↙</span>
+            </div>
+
+            <form id="exitForm" method="POST" action="{% url 'exit' %}">
+                {% csrf_token %}
+
+                <label>Vehicle Registration Number</label>
+                <input
+                    type="text"
+                    name="vehicle_number"
+                    id="exitVehicleNumber"
+                    placeholder="Enter registered number"
+                    required
+                >
+
+                <label>Exit Time</label>
+                <input
+                    type="datetime-local"
+                    name="exit_time"
+                    id="exitTime"
+                >
+
+                <div class="form-note">
+                    <span>₹</span>
+                    ₹25 for the first hour, ₹10 for every additional hour. Maximum ₹100.
+                </div>
+
+                <button type="submit" class="btn-primary exit-button full-btn">
+                    Complete Exit & Calculate →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- VEHICLE RECORDS SECTION -->
+        
+<!-- VEHICLE RECORDS SECTION -->
+<section class="panel records-panel content-section" id="records">
+
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">VEHICLE ACTIVITY</span>
+            <h3>Recent Parking Records</h3>
+            <p>Monitor all vehicle entries, exits and parking records.</p>
+        </div>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="text" id="vehicleSearch" placeholder="Search vehicle...">
+        </div>
+    </div>
+
+    <div class="table-wrap">
+
+        <table class="records-table">
+            <thead>
+                <tr>
+                    <th>VEHICLE</th>
+                    <th>TYPE</th>
+                    <th>SLOT</th>
+                    <th>ENTRY TIME</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+
+            <tbody id="vehicleTableBody">
+
+                {% for record in records %}
+
+                <tr data-search="{{ record.vehicle_number|lower }}">
+                    <td>
+                        <div class="vehicle-table-cell">
+                            <div class="table-car-icon">
+                                {% if record.vehicle_type == "Car" %}
+                                    🚘
+                                {% else %}
+                                    🏍️
+                                {% endif %}
+                            </div>
+                            <strong>{{ record.vehicle_number }}</strong>
+                        </div>
+                    </td>
+
+                    <td>{{ record.vehicle_type }}</td>
+
+                    <td>
+                        <span class="slot-chip">
+                            {{ record.slot.slot_number }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ record.entry_time|date:"d M Y, h:i A" }}
+                    </td>
+
+                    <td>
+                        {% if record.is_active %}
+                            <span class="status-pill active-pill">
+                                <span class="live-dot"></span> Parked
+                            </span>
+                        {% else %}
+                            <span class="status-pill">
+                                Exited
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="empty-table">
+                        No vehicle records available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="records-footer">
+        <span>Total vehicle records</span>
+        <span id="recordCount">{{ records|length }} vehicle(s)</span>
+    </div>
+
+</section>
+
+
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+            <span>SMARTPARK INTELLIGENT PARKING MANAGEMENT</span>
+            <span>Designed for smarter mobility</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{% static 'script.js' %}"></script>
+
+</body>
+</html>
