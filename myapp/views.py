@@ -130,6 +130,7 @@ def entry_view(request):
             messages.error(request, f"Vehicle entry failed: {str(e)}")
 
     return redirect("dashboard")
+
 # =========================
 # VEHICLE EXIT
 # =========================
@@ -257,3 +258,32 @@ def dashboard_api(request):
 
     from django.http import JsonResponse
     return JsonResponse(data)
+    # =========================
+# TEMPORARY ACCOUNT CREATION
+# =========================
+
+def temporary_create_account(request):
+    from django.contrib.auth.models import User
+
+    if request.method == "POST":
+        username = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "")
+
+        if not username or not password:
+            return render(request, "temporary_signup.html")
+
+        if User.objects.filter(username=username).exists():
+            return render(request, "temporary_signup.html", {
+                "error": "Username already exists."
+            })
+
+        User.objects.create_user(
+            username=username,
+            password=password
+        )
+
+        return render(request, "temporary_signup.html", {
+            "success": "Account created successfully! You can now login."
+        })
+
+    return render(request, "temporary_signup.html")
